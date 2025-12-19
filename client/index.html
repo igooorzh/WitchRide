@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WitchRide - Магазин мототехники</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧹</text></svg>">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="photo/logo.png" alt="WitchRide" class="logo-img">
+                    Witch<span>Ride</span>
+                </div>
+                <nav class="desktop-menu">
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li id="auth-links">
+                            <a href="login.html" id="login-link"><i class="fas fa-sign-in-alt"></i> Войти</a>
+                            <a href="#" id="logout-link" onclick="logoutUser()" style="display: none;"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Мототехника для незабываемых путешествий</h1>
+            <p>Широкий выбор мотоциклов, экипировки и аксессуаров для настоящих мотоциклистов</p>
+            <a href="catalog.html" class="hero-link">Каталог</a>
+        </div>
+    </section>
+
+    <!-- Секция категорий -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Категории</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Спортивные</h3>
+                        <p>Мощные и скоростные модели</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Круизеры</h3>
+                        <p>Для комфортных путешествий</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-hat-wizard"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Экипировка</h3>
+                        <p>Шлемы, куртки, защита</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Запчасти</h3>
+                        <p>Оригинальные и аналоги</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция популярных товаров -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Популярные модели</h2>
+            <div class="products-grid">
+                <div class="product-card" data-category="motorcycles">
+                    <a href="./products/product-yamaha.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/yamaha1.jpg" alt="Yamaha YZF-R1">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Yamaha YZF-R1</h3>
+                        <p>Спортивный мотоцикл с мощным двигателем</p>
+                        <div class="product-price">1 250 000 ₽</div>
+                        <a href="./products/product-yamaha.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="yamaha" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+                
+                <div class="product-card" data-category="motorcycles">
+                    <a href="./products/product-harley.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/harley1.jpg" alt="Harley-Davidson Street Glide">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Harley-Davidson Street Glide</h3>
+                        <p>Классический круизер для дальних поездок</p>
+                        <div class="product-price">1 890 000 ₽</div>
+                        <a href="./products/product-harley.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="harley" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+                
+                <div class="product-card" data-category="motorcycles">
+                    <a href="./products/product-kawasaki.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/kawa1.jpg" alt="Kawasaki Ninja 650">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Kawasaki Ninja 650</h3>
+                        <p>Универсальный спортбайк для города и трассы</p>
+                        <div class="product-price">850 000 ₽</div>
+                        <a href="./products/product-kawasaki.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="kawasaki" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция недавно добавленных товаров -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Недавнее поступление</h2>
+            <div class="products-grid">
+                <div class="product-card" data-category="motorcycles">
+                    <div class="new-badge">Новинка</div>
+                    <a href="./products/product-honda.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/honda1.webp" alt="Honda CBR1000RR">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Honda CBR1000RR</h3>
+                        <p>Легендарный спортбайк</p>
+                        <div class="product-price">1 350 000 ₽</div>
+                        <a href="./products/product-honda.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="honda" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="motorcycles">
+                    <div class="new-badge">Новинка</div>
+                    <a href="./products/product-ducati.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/ducati1.jpg" alt="Ducati Panigale V4">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Ducati Panigale V4</h3>
+                        <p>Итальянский супербайк с гоночной ДНК</p>
+                        <div class="product-price">2 150 000 ₽</div>
+                        <a href="./products/product-ducati.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="ducati" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+                
+                <div class="product-card" data-category="motorcycles">
+                    <div class="new-badge">Новинка</div>
+                    <a href="./products/product-suzuki.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/gsx-r1.jpg" alt="Suzuki GSX-R750">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Suzuki GSX-R750</h3>
+                        <p>Сбалансированный спортбайк для трека и города</p>
+                        <div class="product-price">950 000 ₽</div>
+                        <a href="./products/product-suzuki.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="suzuki" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция о компании -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>О компании WitchRide</h2>
+                    <p>WitchRide - это ведущий российский ритейлер мототехники и аксессуаров с магическим уклоном. Мы работаем на рынке с 2010 года и за это время заслужили репутацию надежного партнера для тысяч мотоциклистов по всей стране.</p>
+                    <p>В нашем шоуруме в Санкт-Петербурге представлено более 200 моделей мотоциклов от ведущих мировых производителей: Yamaha, Harley-Davidson, Kawasaki, Honda, Ducati и многих других.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="about.html" class="btn" style="border-radius: 25px;">Узнать больше</a>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="photo/room.webp" alt="Showroom">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>О нас</h3>
+                    <p>WitchRide - магазин мототехники №1 в России с магическим уклоном. Мы предлагаем широкий выбор мотоциклов, экипировки и аксессуаров.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Каталог</h3>
+                    <ul>
+                        <li><a href="catalog.html?category=motorcycles">Мотоциклы</a></li>
+                        <li><a href="catalog.html?category=equipment">Экипировка</a></li>
+                        <li><a href="catalog.html?category=parts">Запчасти</a></li>
+                        <li><a href="catalog.html?category=accessories">Аксессуары</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Санкт-Петербург, ул. Колдовская, 13</p>
+                    <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@witchride.ru</p>
+                    <div class="footer-hours">
+                        <p><strong>Часы работы:</strong></p>
+                        <p>Пн-Пт: 10:00 - 21:00</p>
+                        <p>Сб-Вс: 10:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 WitchRide. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Index page initialized');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - WitchRide</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧹</text></svg>">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="photo/logo.png" alt="WitchRide" class="logo-img">
+                    Witch<span>Ride</span>
+                </div>
+                <nav class="desktop-menu">
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li id="auth-links">
+                            <a href="login.html" id="login-link"><i class="fas fa-sign-in-alt"></i> Войти</a>
+                            <a href="#" id="logout-link" onclick="logoutUser()" style="display: none;"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Секция каталога -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Каталог товаров</h2>
+
+            <!--Вкладки категорий-->
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="all">Все товары</button>
+                <button class="tab-btn" data-category="motorcycles">Мотоциклы</button>
+                <button class="tab-btn" data-category="equipment">Экипировка</button>
+                <button class="tab-btn" data-category="parts">Запчасти</button>
+                <button class="tab-btn" data-category="accessories">Аксессуары</button>
+            </div>
+
+            <!--Сетка товаров-->
+            <div class="products-grid">
+                <!--Мотоциклы-->
+                <div class="product-card" data-category="motorcycles">
+                    <a href="products/product-yamaha.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/yamaha1.jpg" alt="Yamaha YZF-R1">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Yamaha YZF-R1</h3>
+                        <p>Спортивный мотоцикл с мощным двигателем</p>
+                        <div class="product-price">1 250 000 ₽</div>
+                        <a href="products/product-yamaha.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="yamaha" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="motorcycles">
+                    <a href="products/product-harley.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/harley1.jpg" alt="Harley-Davidson Street Glide">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Harley-Davidson Street Glide</h3>
+                        <p>Классический круизер для дальних поездок</p>
+                        <div class="product-price">1 890 000 ₽</div>
+                        <a href="products/product-harley.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="harley" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="motorcycles">
+                    <a href="products/product-kawasaki.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/kawa1.jpg" alt="Kawasaki Ninja 650">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Kawasaki Ninja 650</h3>
+                        <p>Универсальный спортбайк для города и трассы</p>
+                        <div class="product-price">850 000 ₽</div>
+                        <a href="products/product-kawasaki.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="kawasaki" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="motorcycles">
+                    <a href="products/product-honda.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/honda1.webp" alt="Honda CBR1000RR">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Honda CBR1000RR</h3>
+                        <p>Легендарный спортбайк</p>
+                        <div class="product-price">1 350 000 ₽</div>
+                        <a href="products/product-honda.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="honda" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="motorcycles">
+                    <a href="products/product-ducati.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/ducati1.jpg" alt="Ducati Panigale V4">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Ducati Panigale V4</h3>
+                        <p>Итальянский супербайк с гоночной ДНК</p>
+                        <div class="product-price">2 150 000 ₽</div>
+                        <a href="products/product-ducati.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="ducati" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="motorcycles">
+                    <a href="products/product-suzuki.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/gsx-r1.jpg" alt="Suzuki GSX-R750">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Suzuki GSX-R750</h3>
+                        <p>Сбалансированный спортбайк для трека и города</p>
+                        <div class="product-price">950 000 ₽</div>
+                        <a href="products/product-suzuki.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="suzuki" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+                
+                <!--Экипировка-->
+                <div class="product-card" data-category="equipment">
+                    <a href="products/product-helmet.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/helmet.webp" alt="Шлем AGV">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Шлем AGV Pista GP RR E2206</h3>
+                        <p>Карбоновый шлем премиум-класса</p>
+                        <div class="product-price">85 000 ₽</div>
+                        <a href="products/product-helmet.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="helmet" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="equipment">
+                    <a href="products/product-jacket.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/jacket-dainese.webp" alt="Куртка Dainese">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Куртка Dainese Carro Armato</h3>
+                        <p>Кожаная куртка с защитой Level 2</p>
+                        <div class="product-price">45 000 ₽</div>
+                        <a href="products/product-jacket.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="jacket" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="equipment">
+                    <a href="products/product-gloves.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/gloves-alpinestars.jpg" alt="Перчатки Alpinestars">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Перчатки Alpinestars GP Pro R3</h3>
+                        <p>Карбоновые перчатки для трека</p>
+                        <div class="product-price">12 500 ₽</div>
+                        <a href="products/product-gloves.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="gloves" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="equipment">
+                    <a href="products/product-boots.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/boots-tcx.jpg" alt="Ботинки TCX">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Ботинки TCX RT-Race</h3>
+                        <p>Спортивные ботинки для трековых гонок</p>
+                        <div class="product-price">28 000 ₽</div>
+                        <a href="products/product-boots.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="boots" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+                
+                <!--Запчасти-->
+                <div class="product-card" data-category="parts">
+                    <a href="products/product-brake-disc.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/brake-disc-brembo.webp" alt="Тормозной диск Brembo">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Тормозной диск Brembo</h3>
+                        <p>Передний тормозной диск плавающего типа</p>
+                        <div class="product-price">15 800 ₽</div>
+                        <a href="products/product-brake-disc.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="brake-disc" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="parts">
+                    <a href="products/product-chain.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/chain-did.webp" alt="Цепь DID">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Цепь DID 525 ZVM-X</h3>
+                        <p>Спортивная цепь с золотым покрытием</p>
+                        <div class="product-price">8 900 ₽</div>
+                        <a href="products/product-chain.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="chain" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="parts">
+                    <a href="products/product-tire.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/tire-pirelli.webp" alt="Шина Pirelli">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Шина Pirelli Diablo Supercorsa SP</h3>
+                        <p>Трековая резина с технологией SC</p>
+                        <div class="product-price">12 500 ₽</div>
+                        <a href="products/product-tire.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="tire" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="parts">
+                    <a href="products/product-exhaust.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/exhaust-akrapovic.webp" alt="Глушитель Akrapovic">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Глушитель Akrapovic Slip-On</h3>
+                        <p>Титановая гоночная выхлопная система</p>
+                        <div class="product-price">67 000 ₽</div>
+                        <a href="products/product-exhaust.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="exhaust" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <!--Аксессуары-->
+                <div class="product-card" data-category="accessories">
+                    <a href="products/product-phone-mount.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/phone-mount-quadlock.webp" alt="Держатель Quad Lock">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Держатель Quad Lock</h3>
+                        <p>Вибростойкий держатель для смартфона</p>
+                        <div class="product-price">4 500 ₽</div>
+                        <a href="products/product-phone-mount.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="phone-mount" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <a href="products/product-tank-bag.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/tank-bag-sw-motech.webp" alt="Багажник SW-MOTECH">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Багажник SW-MOTECH</h3>
+                        <p>Магнитный танк-бэг на бак мотоцикла</p>
+                        <div class="product-price">7 800 ₽</div>
+                        <a href="products/product-tank-bag.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="tank-bag" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <a href="products/product-cover.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/cover-oxford.webp" alt="Чехол Oxford">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Чехол Oxford Aqua</h3>
+                        <p>Водонепроницаемый чехол для мотоцикла</p>
+                        <div class="product-price">3 200 ₽</div>
+                        <a href="products/product-cover.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="cover" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <a href="products/product-alarm.html" class="product-link">
+                        <div class="product-img">
+                            <img src="photo/alarm-scorpio.webp" alt="Сигнализация Scorpio">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3>Сигнализация Scorpio iL900</h3>
+                        <p>Беспроводная сигнализация с иммобилайзером</p>
+                        <div class="product-price">15 000 ₽</div>
+                        <a href="products/product-alarm.html" class="btn">Подробнее</a>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="alarm" title="Добавить в корзину">
+                        <i class="fas fa-cart-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Пагинация -->
+            <div class="pagination">
+                <!-- JavaScript сгенерирует пагинацию здесь -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>О нас</h3>
+                    <p>WitchRide - магазин мототехники №1 в России с магическим уклоном. Мы предлагаем широкий выбор мотоциклов, экипировки и аксессуаров.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Каталог</h3>
+                    <ul>
+                        <li><a href="catalog.html?category=motorcycles">Мотоциклы</a></li>
+                        <li><a href="catalog.html?category=equipment">Экипировка</a></li>
+                        <li><a href="catalog.html?category=parts">Запчасти</a></li>
+                        <li><a href="catalog.html?category=accessories">Аксессуары</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Санкт-Петербург, ул. Колдовская, 13</p>
+                    <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@witchride.ru</p>
+                    <div class="footer-hours">
+                        <p><strong>Часы работы:</strong></p>
+                        <p>Пн-Пт: 10:00 - 21:00</p>
+                        <p>Сб-Вс: 10:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 WitchRide. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+</body>
+</html>
