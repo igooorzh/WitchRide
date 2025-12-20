@@ -1,53 +1,39 @@
 const { Pool } = require('pg');
-const path = require('path');
-const fs = require('fs');
 
-// Явно загружаем .env файл из текущей директории
-const envPath = path.join(__dirname, '.env');
-console.log('Loading .env from:', envPath);
-
-if (fs.existsSync(envPath)) {
-  require('dotenv').config({ path: envPath });
-  console.log('.env file loaded successfully');
-} else {
-  console.log('.env file not found, using defaults');
-  require('dotenv').config();
-}
-
-console.log('Database configuration:');
-console.log('- Host:', process.env.DB_HOST);
-console.log('- Port:', process.env.DB_PORT);
-console.log('- Database:', process.env.DB_NAME);
-console.log('- User:', process.env.DB_USER);
-console.log('- Password set:', process.env.DB_PASSWORD ? 'Yes' : 'No');
-
+// На Render используем только переменные окружения
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
+  host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT) || 5432,
-  database: process.env.DB_NAME || 'witchride_db',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
+  database: process.env.DB_NAME,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
   max: 10,
   idleTimeoutMillis: 10000,
   connectionTimeoutMillis: 5000,
-  ssl: false
+  ssl: process.env.DB_SSL === 'true' ? { 
+    rejectUnauthorized: false 
+  } : false
 });
 
 // Проверка подключения
 pool.connect((err, client, release) => {
   if (err) {
-    console.error('Database connection error:', err.message);
-    console.error('\nCheck if:');
-    console.error('1. Password in .env is correct');
-    console.error('2. Database "witchride_db" exists');
+    console.error('❌ Database connection error:', err.message);
+    console.error('Current environment:', {
+      DB_HOST: process.env.DB_HOST || 'NOT SET',
+      DB_USER: process.env.DB_USER || 'NOT SET',
+      DB_NAME: process.env.DB_NAME || 'NOT SET',
+      DB_PORT: process.env.DB_PORT || '5432 (default)',
+      DB_SSL: process.env.DB_SSL || 'NOT SET'
+    });
   } else {
     console.log('✅ Connected to PostgreSQL!');
-    client.query('SELECT current_database() as db, current_user as user', (err, result) => {
-      if (!err) {
-        console.log('Connection info:', result.rows[0]);
-      }
-      release();
+    console.log('Database info:', {
+      host: process.env.DB_HOST,
+      database: process.env.DB_NAME,
+      user: process.env.DB_USER
     });
+    release();
   }
 });
 
@@ -65,7 +51,10 @@ module.exports = {
       client.release();
       return { success: true, data: result.rows[0] };
     } catch (error) {
-      return { success: false, error: error.message };
+      return { 
+        success: false, 
+        error: error.message
+      };
     }
   }
 };
