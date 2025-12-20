@@ -1,5 +1,5 @@
 // api.js - API клиент для WitchRide (только авторизованные пользователи)
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = 'https://witchride.onrender.com/api';
 
 class WitchRideAPI {
   constructor() {
@@ -489,4 +489,5 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Обновляем каждые 30 секунд
   setInterval(updateCartCounter, 30000);
+
 });
