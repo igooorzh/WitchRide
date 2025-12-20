@@ -1078,8 +1078,16 @@ window.removeCartItem = removeCartItem;
 window.checkout = checkout;
 window.showNotification = showNotification;
 window.loadCartPage = loadCartPage;
-window.updateCartCounter = updateCartCounter;
 window.activateCategoryTab = activateCategoryTab;
+
+if (window.updateCartCounter) {
+    window.updateCartCounter();
+} else {
+    console.log('updateCartCounter еще не загружена, отложенный вызов...');
+    setTimeout(() => {
+        if (window.updateCartCounter) window.updateCartCounter();
+    }, 500);
+}
 
 // Функция для установки фильтра категории из футера
 window.setCategoryFilter = function(category, event) {
@@ -1119,4 +1127,5 @@ document.addEventListener('DOMContentLoaded', function() {
       window.history.replaceState({path: newUrl}, '', newUrl);
     }
   }
+
 });
