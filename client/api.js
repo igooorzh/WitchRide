@@ -399,6 +399,8 @@ window.logoutUser = function() {
   window.witchRideAPI.logout();
 };
 
+window.updateCartCounter = updateCartCounter;
+
 // Функция обновления UI авторизации
 function updateAuthUI() {
   const api = window.witchRideAPI;
@@ -491,3 +493,4 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updateCartCounter, 30000);
 
 });
+
