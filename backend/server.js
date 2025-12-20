@@ -1,24 +1,9 @@
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
-const path = require('path');
-
-// Явно указываем путь к .env файлу
-const envPath = path.join(__dirname, 'database', '.env');
-dotenv.config({ path: envPath });
-
-console.log('Loading environment from:', envPath);
-console.log('Database config:', {
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  passwordSet: !!process.env.DB_PASSWORD
-});
 
 const app = express();
 
-// CORS настройка
+// CORS
 app.use(cors());
 
 app.use(express.json());
@@ -29,6 +14,20 @@ app.use((req, res, next) => {
   console.log(`${new Date().toISOString()} ${req.method} ${req.path}`);
   next();
 });
+
+// Вывод переменных окружения при старте
+console.log('='.repeat(60));
+console.log('🚀 WITCHRIDE API SERVER STARTING');
+console.log('='.repeat(60));
+console.log('Environment variables check:');
+console.log('- DB_HOST:', process.env.DB_HOST ? '✅ SET' : '❌ NOT SET');
+console.log('- DB_USER:', process.env.DB_USER ? '✅ SET' : '❌ NOT SET');
+console.log('- DB_NAME:', process.env.DB_NAME ? '✅ SET' : '❌ NOT SET');
+console.log('- DB_PORT:', process.env.DB_PORT || '5432 (default)');
+console.log('- DB_SSL:', process.env.DB_SSL || 'NOT SET');
+console.log('- JWT_SECRET:', process.env.JWT_SECRET ? '✅ SET' : '❌ NOT SET');
+console.log('- PORT:', process.env.PORT || '3000 (default)');
+console.log('='.repeat(60));
 
 // Импорт маршрутов
 const authRoutes = require('./routes/auth.routes');
@@ -44,42 +43,42 @@ app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/categories', categoryRoutes);
 
-// Маршрут для проверки гостевой корзины
-app.get('/api/guest-cart/status', (req, res) => {
-  res.json({
-    success: true,
-    requiresAuth: true,
-    message: 'Для работы с корзиной требуется авторизация'
-  });
-});
-
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({ 
     success: true,
     message: 'WitchRide API is running',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || 'development'
   });
 });
 
-// 404 для API
-app.use((req, res) => {
-  if (req.path.startsWith('/api/')) {
-    return res.status(404).json({ 
-      success: false,
-      error: 'API endpoint not found',
-      path: req.path
-    });
-  }
-  
+// Root endpoint
+app.get('/', (req, res) => {
+  res.json({
+    message: 'WitchRide API Server',
+    version: '1.0.0',
+    status: 'running',
+    endpoints: [
+      '/api/health',
+      '/api/auth/register',
+      '/api/auth/login',
+      '/api/products',
+      '/api/cart'
+    ]
+  });
+});
+
+// 404 handler
+app.use('*', (req, res) => {
   res.status(404).json({ 
     success: false,
     error: 'Route not found',
-    path: req.path
+    path: req.originalUrl
   });
 });
 
-// Основной обработчик ошибок
+// Error handler
 app.use((err, req, res, next) => {
   console.error('Server error:', err);
   res.status(500).json({ 
@@ -88,13 +87,13 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Запуск сервера
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
+  console.log(`✅ Server started on port ${PORT}`);
+  console.log(`📡 Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`🗄️  Database: ${process.env.DB_HOST || 'localhost'}`);
   console.log('='.repeat(60));
-  console.log(`WITCHRIDE API SERVER запущен на порту ${PORT}`);
-  console.log('='.repeat(60));
-  console.log('Доступные эндпоинты:');
+  console.log('Available endpoints:');
   console.log(`   ✅ GET  http://localhost:${PORT}/api/health`);
   console.log(`   ✅ POST http://localhost:${PORT}/api/auth/register`);
   console.log(`   ✅ POST http://localhost:${PORT}/api/auth/login`);
