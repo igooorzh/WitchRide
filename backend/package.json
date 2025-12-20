@@ -9,7 +9,8 @@
     "migrate": "node database/migrations.js",
     "seed": "node database/seed-data.js",
     "setup": "npm run migrate && npm run seed",
-    "reset-db": "npm run migrate && npm run seed"
+    "reset-db": "npm run migrate && npm run seed",
+    "build": "node database/init.js"
   },
   "keywords": [
     "motorcycle",
